@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pill Control - Dosis Programadas</title>
+    <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-links">
+            <a href="usuarios.html">Mi Perfil</a>
+            <a href="laboratorios.html">Laboratorios</a>
+            <a href="medicamentos.html">Medicamentos</a>
+            <a href="tratamientos.html">Tratamientos</a>
+            <a href="dosis.html" style="color: #38bdf8;">Dosis</a>
+            <a href="descargarManuales.html">Manuales</a>
+        </div>
+        <button class="btn-danger" onclick="cerrarSesion()">Cerrar Sesion</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="seccion-lista">
+            <div class="card-header">
+                <h2>Mis Dosis Programadas</h2>
+                <button class="btn-success" onclick="mostrarFormulario()">Agregar Dosis</button>
+            </div>
+            <div class="card-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Tratamiento</th>
+                            <th>Medicamento</th>
+                            <th>Hora de Consumo</th>
+                            <th>Cantidad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-dosis-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="seccion-formulario" style="display: none;">
+            <div class="card-header">
+                <h2 id="formulario-titulo">Programar Nueva Dosis</h2>
+                <button class="btn-secondary" onclick="mostrarLista()">Volver</button>
+            </div>
+            <div class="card-body">
+                <form id="form-dosis" class="custom-form">
+                    <input type="hidden" id="form-id-dosis">
+
+                    <label>¿A qué Tratamiento pertenece?</label>
+                    <select id="form-id-tratamiento" required></select>
+
+                    <label>¿Qué Medicamento tomará?</label>
+                    <select id="form-id-medicamento" required></select>
+
+                    <label>Hora de Consumo:</label>
+                    <input type="time" id="form-hora" required>
+
+                    <label>Cantidad de Unidades (Pastillas):</label>
+                    <input type="number" id="form-cantidad" min="1" required>
+
+                    <button type="submit" class="btn-success">Guardar Programación</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dosis.js"></script>
+    <script>function cerrarSesion(){ localStorage.removeItem('usuario_logueado_id'); window.location.href='index.html'; }</script>
+</body>
+</html>

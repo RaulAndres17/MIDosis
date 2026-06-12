@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pill Control - Mi Perfil</title>
+    <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-links">
+            <a href="usuarios.html" style="color: #38bdf8;">Mi Perfil</a>
+            <a href="laboratorios.html">Laboratorios</a>
+            <a href="medicamentos.html">Medicamentos</a>
+            <a href="tratamientos.html">Tratamientos</a>
+            <a href="dosis.html">Dosis</a>
+            <a href="descargarManuales.html">Manuales</a>
+        </div>
+        <button class="btn-danger" onclick="cerrarSesion()">Cerrar Sesión</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="seccion-lista">
+            <div class="card-header">
+                <h2>Mis Datos Personales (MiDosis)</h2>
+            </div>
+            <div class="card-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre Completo</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-usuarios-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="seccion-formulario" style="display: none; margin-top: 20px;">
+            <div class="card-header">
+                <h2 id="formulario-titulo">Modificar Mi Perfil</h2>
+                <button class="btn-secondary" onclick="mostrarLista()">Volver</button>
+            </div>
+            <div class="card-body">
+                <form id="custom-form" class="custom-form">
+                    <input type="hidden" id="form-id-usuario">
+
+                    <label>Nombre:</label>
+                    <input type="text" id="form-nombre" required>
+
+                    <label>Apellido Paterno:</label>
+                    <input type="text" id="form-apellido-paterno" required>
+
+                    <label>Apellido Materno:</label>
+                    <input type="text" id="form-apellido-materno" required>
+
+                    <label>Correo Electrónico:</label>
+                    <input type="email" id="form-correo" required>
+
+                    <div id="contenedor-password" style="display: none;">
+                        <label>Contraseña de Acceso:</label>
+                        <input type="password" id="form-password">
+                    </div>
+
+                    <button type="submit" class="btn-warning" id="btn-form-enviar">Actualizar Datos</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/usuarios.js"></script>
+</body>
+</html>

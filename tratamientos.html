@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pill Control - Mis Tratamientos</title>
+    <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-links">
+            <a href="usuarios.html">Mi Perfil</a>
+            <a href="laboratorios.html">Laboratorios</a>
+            <a href="medicamentos.html">Medicamentos</a>
+            <a href="tratamientos.html" style="color: #38bdf8;">Tratamientos</a>
+            <a href="dosis.html">Dosis</a>
+            <a href="descargarManuales.html">Manuales</a>
+        </div>
+        <button class="btn-danger" onclick="cerrarSesion()">Cerrar Sesion</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="seccion-lista">
+            <div class="card-header">
+                <h2>Mis Tratamientos Asignados</h2>
+                <button class="btn-success" onclick="mostrarFormulario()">Crear Tratamiento</button>
+            </div>
+            <div class="card-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Título del Tratamiento</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-tratamientos-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="seccion-formulario" style="display: none;">
+            <div class="card-header">
+                <h2 id="formulario-titulo">Configurar Tratamiento</h2>
+                <button class="btn-secondary" onclick="mostrarLista()">Volver</button>
+            </div>
+            <div class="card-body">
+                <form id="form-tratamiento" class="custom-form">
+                    <input type="hidden" id="form-id-tratamiento">
+
+                    <label>Título / Nombre del Tratamiento:</label>
+                    <input type="text" id="form-titulo" required>
+
+                    <label>Fecha de Inicio:</label>
+                    <input type="date" id="form-fecha-inicio" required>
+
+                    <label>Fecha de Finalización:</label>
+                    <input type="date" id="form-fecha-fin" required>
+
+                    <button type="submit" class="btn-success">Guardar Tratamiento</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tratamientos.js"></script>
+    <script>function cerrarSesion(){ localStorage.removeItem('usuario_logueado_id'); window.location.href='index.html'; }</script>
+</body>
+</html>

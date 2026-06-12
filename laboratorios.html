@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pill Control - Laboratorios</title>
+    <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-links">
+            <a href="usuarios.html">Mi Perfil</a>
+            <a href="laboratorios.html" style="color: #38bdf8;">Laboratorios</a>
+            <a href="medicamentos.html">Medicamentos</a>
+            <a href="tratamientos.html">Tratamientos</a>
+            <a href="dosis.html">Dosis</a>
+            <a href="descargarManuales.html">Manuales</a>
+        </div>
+        <button class="btn-danger" onclick="cerrarSesion()">Cerrar Sesion</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="seccion-lista">
+            <div class="card-header">
+                <h2>Gestión de Laboratorios</h2>
+                <button class="btn-success" onclick="mostrarFormulario()">Agregar Laboratorio</button>
+            </div>
+            <div class="card-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>País de Origen</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-laboratorios-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="seccion-formulario" style="display: none;">
+            <div class="card-header">
+                <h2 id="formulario-titulo">Registrar Laboratorio</h2>
+                <button class="btn-secondary" onclick="mostrarLista()">Volver</button>
+            </div>
+            <div class="card-body">
+                <form id="form-laboratorio" class="custom-form">
+                    <input type="hidden" id="form-id-laboratorio">
+                    
+                    <label>Nombre de la Empresa:</label>
+                    <input type="text" id="form-nombre-empresa" required>
+
+                    <label>País de Origen:</label>
+                    <input type="text" id="form-pais-origen" required>
+
+                    <button type="submit" class="btn-success">Guardar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/laboratorios.js"></script>
+    <script>function cerrarSesion(){ localStorage.clear(); window.location.href='index.html'; }</script>
+</body>
+</html>

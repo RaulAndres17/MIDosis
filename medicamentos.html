@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Pill Control - Medicamentos</title>
+    <link rel="stylesheet" href="css/usuarios.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-links">
+            <a href="usuarios.html">Mi Perfil</a>
+            <a href="laboratorios.html">Laboratorios</a>
+            <a href="medicamentos.html" style="color: #38bdf8;">Medicamentos</a>
+            <a href="tratamientos.html">Tratamientos</a>
+            <a href="dosis.html">Dosis</a>
+            <a href="descargarManuales.html">Manuales</a>
+        </div>
+        <button class="btn-danger" onclick="cerrarSesion()">Cerrar Sesion</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="seccion-lista">
+            <div class="card-header">
+                <h2>Catálogo de Medicamentos</h2>
+                <button class="btn-success" onclick="mostrarFormulario()">Agregar Medicamento</button>
+            </div>
+            <div class="card-body">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre Genérico</th>
+                            <th>Gramaje</th>
+                            <th>Descripción</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-medicamentos-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="seccion-formulario" style="display: none;">
+            <div class="card-header">
+                <h2 id="formulario-titulo">Registrar Medicamento</h2>
+                <button class="btn-secondary" onclick="mostrarLista()">Volver</button>
+            </div>
+            <div class="card-body">
+                <form id="form-medicamento" class="custom-form">
+                    <input type="hidden" id="form-id-medicamento">
+                    
+                    <label>Nombre Genérico:</label>
+                    <input type="text" id="form-nombre-generico" required>
+
+                    <label>Gramaje (ej. 500mg):</label>
+                    <input type="text" id="form-gramaje" required>
+
+                    <label>Descripción:</label>
+                    <input type="text" id="form-descripcion" required>
+
+                    <label>Laboratorio Distribuidor:</label>
+                    <select id="form-id-lab-select" required></select>
+
+                    <button type="submit" class="btn-success">Guardar Medicamento</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/medicamentos.js"></script>
+    <script>function cerrarSesion(){ localStorage.clear(); window.location.href='index.html'; }</script>
+</body>
+</html>
